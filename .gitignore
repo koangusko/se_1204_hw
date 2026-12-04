@@ -42,3 +42,4 @@ node_modules/
 # Vercel
 .vercel
 .env*
+!.env.example
