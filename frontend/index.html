@@ -3,56 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aero 新品展示平台</title>
+  <title>Aero 產品平台</title>
   <link rel="stylesheet" href="/css/style.css" />
+  <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-  <header class="header-jack">
-    <div class="header-top">
-      <h1>Aero 新品展示平台</h1>
-      <div id="user-panel" class="user-panel"></div>
+  <!-- 共用 App Shell：Header、導覽列、User Panel 只有這一份，切換頁面時不重新載入 -->
+  <header class="app-header">
+    <div class="wrap header-row">
+      <a href="/" class="brand" data-link>AERO <span class="brand-sep">/</span> PLATFORM</a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="/" data-link data-route="/">產品展示</a>
+        <a href="/inquiry" data-link data-route="/inquiry">客戶詢價</a>
+        <a href="/admin" data-link data-route="/admin">後台管理</a>
+      </nav>
+      <div id="user-panel" class="user-panel" aria-live="polite"></div>
     </div>
-    <nav class="nav-bar">
-      <a href="/index.html" class="active">產品展示</a>
-      <a href="/inquiry.html">客戶詢價</a>
-      <a href="/admin.html">後台管理</a>
-    </nav>
   </header>
 
-  <main class="container">
-    <section class="box">
-      <h2>Aero 新品規格與篩選</h2>
-      <div class="filter-row">
-        <label>
-          分類：
-          <select id="category-select">
-            <option value="全部">全部</option>
-            <option value="輸入裝置">輸入裝置</option>
-            <option value="簡報配件">簡報配件</option>
-            <option value="儲存裝置">儲存裝置</option>
-            <option value="音訊裝置">音訊裝置</option>
-            <option value="電腦主機">電腦主機</option>
-          </select>
-        </label>
-        <label>
-          關鍵字：
-          <input type="text" id="keyword-input" placeholder="輸入產品名稱或規格..." />
-        </label>
-        <button type="button" id="btn-search">篩選</button>
-      </div>
-
-      <div id="product-grid" class="product-grid">載入中...</div>
-    </section>
-
-    <section class="box">
-      <h2>詢價暫存清單</h2>
-      <ul id="draft-list">
-        <li class="muted">尚未加入任何產品</li>
-      </ul>
-    </section>
+  <main id="view" class="wrap view" tabindex="-1">
+    <p class="muted">載入中...</p>
   </main>
 
-  <script src="/js/common.js"></script>
-  <script src="/js/products.js"></script>
+  <footer class="app-footer">
+    <div class="wrap">
+      <span>Aero 產品平台 · Jack 產品展示 × Merry 客戶詢價</span>
+      <span id="db-mode" class="muted"></span>
+    </div>
+  </footer>
 </body>
 </html>
