@@ -1,0 +1,17 @@
+# 密鑰與本機設定：絕對不上傳（連線字串改在 Vercel 的 Environment Variables 設定）
+.env
+.env.*
+!.env.example
+.neon
+.vercel
+
+# Neon CLI 用的 Node 設定，部署 FastAPI 用不到
+node_modules
+package.json
+package-lock.json
+neon.ts
+
+# 本機產物
+__pycache__
+*.pyc
+.DS_Store
