@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import List, Optional
+from zoneinfo import ZoneInfo
 from app.db import USE_POSTGRES, MEMORY_STORE, get_db_connection
 
 
@@ -13,7 +14,8 @@ def fetch_inquiries() -> List[dict]:
                            i.product_id, p.name AS product_name,
                            i.quantity, i.estimated_total, i.notes,
                            i.status, i.admin_reply,
-                           TO_CHAR(i.created_at, 'YYYY-MM-DD HH24:MI:SS') AS created_at
+                           TO_CHAR(i.created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Taipei',
+                                   'YYYY-MM-DD HH24:MI:SS') AS created_at
                     FROM inquiries i
                     LEFT JOIN products p ON p.id = i.product_id
                     ORDER BY i.id DESC
@@ -35,7 +37,8 @@ def insert_inquiry(data: dict) -> dict:
                     VALUES (%s, %s, %s, %s, %s, %s, %s)
                     RETURNING id, customer_name, company, email, product_id,
                               quantity, estimated_total, notes, status, admin_reply,
-                              TO_CHAR(created_at, 'YYYY-MM-DD HH24:MI:SS') AS created_at
+                              TO_CHAR(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Taipei',
+                                      'YYYY-MM-DD HH24:MI:SS') AS created_at
                     """,
                     (
                         data["customer_name"],
@@ -71,7 +74,7 @@ def insert_inquiry(data: dict) -> dict:
         "notes": data["notes"],
         "status": "待處理",
         "admin_reply": "",
-        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "created_at": datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m-%d %H:%M:%S"),
     }
     MEMORY_STORE["next_inquiry_id"] += 1
     MEMORY_STORE["inquiries"].append(new_row)
@@ -89,7 +92,8 @@ def update_inquiry_reply(inquiry_id: int, status: str, admin_reply: str) -> Opti
                     WHERE id = %s
                     RETURNING id, customer_name, company, email, product_id,
                               quantity, estimated_total, notes, status, admin_reply,
-                              TO_CHAR(created_at, 'YYYY-MM-DD HH24:MI:SS') AS created_at
+                              TO_CHAR(created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Taipei',
+                                      'YYYY-MM-DD HH24:MI:SS') AS created_at
                     """,
                     (status, admin_reply, inquiry_id),
                 )
